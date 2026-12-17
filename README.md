@@ -65,7 +65,7 @@ npm install --offline --no-audit
 npm run dev
 ```
 
-The API listens on port `5000` by default. `GET /api/health` reports API and local database readiness. SQLite is file-backed and persists data across restarts. The local database and its WAL files are ignored by Git.
+The API listens on port `5001` by default. `GET /api/health` reports API and local database readiness. SQLite is file-backed and persists data across restarts. The local database and its WAL files are ignored by Git.
 
 Authentication endpoints include customer registration (`POST /api/auth/register`), login (`POST /api/auth/login`), current profile (`GET /api/auth/me`), and logout (`POST /api/auth/logout`). Admin-only API access is demonstrated by `GET /api/admin/access`. Public registration always assigns the `customer` role; administrator accounts must be provisioned by a trusted operator.
 
@@ -104,6 +104,6 @@ The responsive customer storefront includes catalogue search and filters, produc
 
 The admin workspace includes overview metrics and request-value analytics, product listing management, order and quotation status tracking, and inventory updates. Analytics show estimates from submitted requests rather than revenue or completed sales.
 
-The catalogue pages call the backend using `VITE_API_BASE_URL`; the local default is `http://localhost:5000/api`. For an offline local run, leave the Groq key unset. The backend start command is `npm start`; the frontend build command is `npm run build` and the output directory is `dist`.
+The catalogue pages call the backend using `VITE_API_BASE_URL`; the local default is `http://localhost:5001/api`. For an offline local run, leave the Groq key unset. The backend start command is `npm start`; the frontend build command is `npm run build` and the output directory is `dist`.
 
 No cloud database or AI credentials are required for local development. The cart persists product snapshots in browser storage and validates minimum quantities. Authenticated checkout submits a pending order request; the customer can view its status in order history. Orders do not process payment, reserve stock, or confirm supplier availability or final pricing.
